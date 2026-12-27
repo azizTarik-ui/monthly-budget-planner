@@ -2,6 +2,9 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Monthly Budget Planner")
+        TabView {
+            BudgetView()
+                .tabItem { Label("Budget", systemImage: "dollarsign.circle") }
+        }
     }
 }
