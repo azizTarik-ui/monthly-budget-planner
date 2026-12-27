@@ -2,12 +2,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { toDay } from '../core/dates.ts';
 import { money } from '../core/money.ts';
 import { weeklyPlan, type Line } from '../core/plan.ts';
+import { savingsTips } from '../core/savings.ts';
 import { useStore } from '../store.tsx';
 import { colors, Row, Screen, Section } from '../ui.tsx';
 
 export function PlanScreen() {
   const { data, update } = useStore();
   const plan = weeklyPlan(data, toDay(new Date()));
+  const tips = savingsTips(data, toDay(new Date()));
   const storeIds = [...new Set(plan.lines.map((l) => l.store.id))];
   const lineRow = (l: Line) => (
     <Row key={l.item.id} label={l.item.name} value={money(l.cost)}
@@ -32,6 +34,13 @@ export function PlanScreen() {
         <Row label="Planned" value={money(plan.total)} />
         <Row label="Weekly limit" value={plan.limit === null ? 'Set a budget' : money(plan.limit)} />
       </Section>
+      {tips.length > 0 && (
+        <Section title="Ways to save">
+          {tips.map((tip) => (
+            <Row key={tip} label={tip} />
+          ))}
+        </Section>
+      )}
       {storeIds.map((id) => {
         const lines = plan.lines.filter((l) => l.store.id === id);
         return (
