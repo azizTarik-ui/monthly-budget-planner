@@ -30,12 +30,14 @@ type RowProps = { label: string; detail?: string; value?: string; bad?: boolean;
 
 export function Row({ label, detail, value, bad, onPress, onDelete }: RowProps) {
   return (
-    <Pressable style={styles.row} onPress={onPress} disabled={!onPress}>
-      <View style={styles.grow}>
-        <Text style={styles.label}>{label}</Text>
-        {detail ? <Text style={styles.detail}>{detail}</Text> : null}
-      </View>
-      {value ? <Text style={[styles.value, bad && { color: colors.bad }]}>{value}</Text> : null}
+    <View style={styles.row}>
+      <Pressable style={styles.main} onPress={onPress} disabled={!onPress}>
+        <View style={styles.grow}>
+          <Text style={styles.label}>{label}</Text>
+          {detail ? <Text style={styles.detail}>{detail}</Text> : null}
+        </View>
+        {value ? <Text style={[styles.value, bad && { color: colors.bad }]}>{value}</Text> : null}
+      </Pressable>
       {onDelete ? (
         <Pressable
           accessibilityRole="button"
@@ -51,7 +53,7 @@ export function Row({ label, detail, value, bad, onPress, onDelete }: RowProps) 
           <Text style={styles.delete}>✕</Text>
         </Pressable>
       ) : null}
-    </Pressable>
+    </View>
   );
 }
 
@@ -139,6 +141,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: colors.card, borderRadius: 12, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ddd' },
   grow: { flex: 1 },
+  main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   label: { fontSize: 16, color: colors.text },
   detail: { fontSize: 13, color: colors.muted, marginTop: 2 },
   value: { fontSize: 16, color: colors.text },
