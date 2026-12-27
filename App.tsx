@@ -4,11 +4,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { BudgetScreen } from './src/screens/BudgetScreen.tsx';
 import { FlyersScreen } from './src/screens/FlyersScreen.tsx';
+import { PlanScreen } from './src/screens/PlanScreen.tsx';
 import { StoreProvider } from './src/store.tsx';
 import { colors } from './src/ui.tsx';
 
 const tabs = [
   { name: 'Budget', Screen: BudgetScreen },
+  { name: 'Plan', Screen: PlanScreen },
   { name: 'Flyers', Screen: FlyersScreen },
 ];
 
