@@ -5,6 +5,8 @@ struct ContentView: View {
         TabView {
             BudgetView()
                 .tabItem { Label("Budget", systemImage: "dollarsign.circle") }
+            DealsView()
+                .tabItem { Label("Flyers", systemImage: "tag") }
         }
     }
 }
