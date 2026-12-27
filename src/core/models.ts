@@ -18,6 +18,8 @@ export type AppData = {
   stores: Store[];
   items: Item[];
   prices: Price[];
+  /** Weekday (1 is Sunday) and hour of the weekly reminder, if it is on. */
+  reminder?: { weekday: number; hour: number };
 };
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);

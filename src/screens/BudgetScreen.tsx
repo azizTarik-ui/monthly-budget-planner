@@ -3,6 +3,7 @@ import { summarize } from '../core/budget.ts';
 import { addDays, toDay } from '../core/dates.ts';
 import { newId, type ExpenseKind } from '../core/models.ts';
 import { money } from '../core/money.ts';
+import { ReminderSection } from './ReminderSection.tsx';
 import { useStore } from '../store.tsx';
 import { AmountField, Button, Choice, Field, Row, Screen, Section, Sheet } from '../ui.tsx';
 
@@ -36,6 +37,7 @@ export function BudgetScreen() {
         ))}
         <Button title="Add expense" onPress={() => setAdding(true)} />
       </Section>
+      <ReminderSection />
       {adding && <AddExpense onClose={() => setAdding(false)} />}
     </Screen>
   );
